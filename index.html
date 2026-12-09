@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ayla Porselen Mağaza</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE  occasion: büyük bir ev ve sofra mağazasının yılbaşı kampanya dönemi, sıcak ve davetkâr
+   IDEA   mağaza vitrini ve kampanya afişi: bordo kadife zemin, altın yaldız yazı, sırlı porselen
+   PICTURE bordo kampanya afişi üzerinde altın yıldızlar ve çizilmiş tabaklar; her ürün kendi desenli tabağı
+   COLOUR sıcak kırık beyaz zemin, bordo #7a1426 baskın, altın #c9a45c vurgu, koyu mürekkep #221a1c
+   TYPE   Cormorant Garamond başlık ve afiş yazısı, Jost metin
+   LAYOUT kupon şeridi, avantaj çubuğu, başlık, kategori kutucukları, afiş, kayan vitrinler; telefonda tek sütun ve yatay kaydırma */
+:root{color-scheme:light dark;--bg:light-dark(#faf7f3,#141012);--cd:light-dark(#ffffff,#1f181a);--ink:light-dark(#221a1c,#f3ece9);--mut:light-dark(#6e6366,#b5a9ac);--ln:light-dark(#ebe4de,#33292c);--sf:light-dark(#f3ede7,#2a2124);--br:#7a1426;--br2:#5a0d1b;--brt:light-dark(#7a1426,#ff9aa9);--go:#c9a45c;--ok:light-dark(#1f7a4d,#5fd39a);--er:light-dark(#b3261e,#ff8a80)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:90px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Jost,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit;text-decoration:none}
+button,input,select{font:inherit;color:inherit}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;line-height:1.05;margin:0;text-wrap:balance}
+.wrap{max-width:1280px;margin:0 auto;padding:0 max(3vw,16px)}
+.kup{display:block;background:linear-gradient(90deg,var(--br2),var(--br) 50%,var(--br2));color:#fff;text-align:center;padding:7px 16px;cursor:pointer;border:0;width:100%}
+.kup .wrap{display:flex;align-items:center;justify-content:center;gap:clamp(12px,3vw,40px);flex-wrap:wrap}
+.kup small{font-size:14px;line-height:1.2;text-align:left;max-width:15em}
+.kup strong{font-family:"Cormorant Garamond",serif;font-size:clamp(24px,3.2vw,36px);letter-spacing:.04em;color:#f1d79a;line-height:1}
+.kup em{font-style:normal;border:1px solid var(--go);padding:4px 12px;font-size:14px;white-space:nowrap}
+.perks{background:var(--cd);border-bottom:1px solid var(--ln);font-size:13px}
+.perks .wrap{display:flex;align-items:center;gap:22px;padding-block:6px;flex-wrap:wrap}
+.pk{display:flex;align-items:center;gap:8px}
+.pk svg{width:22px;height:22px;color:var(--brt);flex:none}
+.pk b{display:block;font-weight:600;line-height:1.2}.pk span{color:var(--mut);line-height:1.2}
+.perks nav{margin-left:auto;display:flex;gap:18px}
+.perks nav a:hover{color:var(--brt)}
+.tg{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:17px;margin-right:8px}
+header{position:sticky;top:0;z-index:20;background:var(--cd);border-bottom:1px solid var(--ln)}
+.hd{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:28px;align-items:center;padding-block:14px}
+.logo{font-family:"Cormorant Garamond",serif;font-size:29px;font-weight:500;letter-spacing:.12em;white-space:nowrap;line-height:1}
+.logo small{display:block;font-family:Jost,sans-serif;font-size:11px;letter-spacing:.32em;color:var(--mut);margin-top:3px}
+.srch{display:flex;max-width:520px;width:100%;border:1px solid var(--ln);border-radius:8px;background:var(--bg)}
+.srch input{flex:1;border:0;background:none;padding:10px 14px;font-size:16px;outline:none}
+.srch button{border:0;background:none;padding:0 14px;cursor:pointer}
+.icons{display:flex;gap:4px}
+.ib{position:relative;display:flex;flex-direction:column;align-items:center;gap:2px;min-width:64px;padding:4px 6px;border:0;background:none;cursor:pointer;font-size:13px;border-radius:8px}
+.ib:hover{color:var(--brt)}
+.ib svg{width:22px;height:22px}
+.bdg{position:absolute;top:0;right:12px;min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:var(--br);color:#fff;font-size:11px;font-weight:600;display:grid;place-items:center}
+.bdg[hidden]{display:none}
+.mnav{display:flex;gap:26px;overflow-x:auto;scrollbar-width:none;border-top:1px solid var(--ln);padding-block:10px;font-size:15px}
+.mnav a{flex:none;white-space:nowrap}
+.mnav a:hover,.mnav a.on{color:var(--brt)}
+.mnav a.hot{color:var(--brt);font-weight:500}
+.start{display:grid;grid-template-columns:auto minmax(0,1fr);gap:24px;align-items:center;padding-block:20px}
+.start h2{font-size:28px;font-weight:500}
+.start h2 small{display:block;font-family:Jost,sans-serif;font-size:13px;color:var(--mut);font-weight:400}
+.thumbs{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-bottom:4px}
+.th{flex:0 0 92px;scroll-snap-align:start;text-align:center;font-size:13px;line-height:1.25}
+.th i{display:grid;place-items:center;width:92px;height:92px;border-radius:10px;background:var(--cd);border:1px solid var(--ln);margin-bottom:6px;transition:border-color .2s}
+.th:hover i{border-color:var(--brt)}
+.th i svg{width:76%;height:76%}
+.th.hl i{background:var(--br);border-color:var(--br)}
+.th.hl{color:var(--brt);font-weight:500}
+.hero{position:relative;border-radius:16px;overflow:hidden;background:radial-gradient(ellipse at 50% 30%,#9a1f33,#6d1020 55%,#4a0814);color:#fff;text-align:center;min-height:430px;display:grid;place-items:center}
+.hero>svg{position:absolute;inset:0;width:100%;height:100%}
+.hero .tx{position:relative;padding:40px 16px}
+.hero h1{font-size:clamp(44px,6vw,76px);font-weight:500;letter-spacing:.04em;color:#f6e2b0;text-transform:uppercase}
+.hero .sub{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:clamp(26px,3vw,36px);color:#f6e2b0;margin:-2px 0 14px}
+.hero p{margin:0 0 4px;font-size:17px}
+.hero .big{font-family:"Cormorant Garamond",serif;font-size:clamp(46px,7vw,92px);font-weight:600;line-height:.95;letter-spacing:.02em;margin:6px 0 14px}
+.hero .code{display:inline-block;border:1px solid var(--go);padding:8px 22px;font-size:15px;letter-spacing:.08em;cursor:pointer;background:rgba(0,0,0,.15);color:#fff}
+.tick{overflow:hidden;background:var(--br2);color:#f1d79a;border-radius:0 0 16px 16px;margin-top:-16px;padding:22px 0 8px;font-size:14px;white-space:nowrap}
+.tick div{display:inline-block;animation:tk 30s linear infinite}
+.tick span{margin:0 28px}
+@keyframes tk{to{transform:translateX(-50%)}}
+.band{padding-block:clamp(28px,4vw,48px)}
+.sh{display:flex;justify-content:space-between;align-items:end;gap:16px;margin-bottom:18px;flex-wrap:wrap}
+.sh h2{font-size:clamp(28px,3vw,38px)}
+.sh a{color:var(--brt);font-weight:500;font-size:15px}
+.rail{position:relative}
+.track{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;scroll-behavior:smooth;padding-bottom:4px}
+.track>*{flex:0 0 calc((100% - 48px)/4);scroll-snap-align:start}
+.navb{display:flex;justify-content:center;gap:10px;margin-top:16px}
+.navb button{width:44px;height:44px;border-radius:8px;border:0;background:var(--br);color:#fff;cursor:pointer;font-size:18px}
+.navb button:hover{background:var(--br2)}
+.pc{display:flex;flex-direction:column;background:var(--cd);border-radius:12px;overflow:hidden;border:1px solid var(--ln)}
+.pc .im{position:relative;aspect-ratio:1;display:grid;place-items:center;background:linear-gradient(160deg,#f6efe8,#e9ddd2)}
+.pc .im svg{width:74%;height:74%;transition:transform .4s}
+.pc:hover .im svg{transform:rotate(12deg) scale(1.03)}
+.lbl{position:absolute;top:10px;left:10px;right:10px;display:flex;justify-content:space-between;gap:8px;align-items:start}
+.lbl b{background:#fff;color:#221a1c;font-size:12.5px;font-weight:600;padding:4px 8px;border-radius:4px;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.lbl b.r{background:var(--br);color:#fff}
+.inst{background:#fff;color:var(--br);text-align:center;font-size:12px;font-weight:600;letter-spacing:.06em;padding:6px;position:absolute;left:0;right:0;bottom:0}
+.pc .bd{padding:12px 14px 14px;display:flex;flex-direction:column;flex:1}
+.pc h3{font-family:Jost,sans-serif;font-size:15px;font-weight:500;line-height:1.35;margin:0 0 8px;flex:1}
+.pr{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.pr s{color:var(--mut);font-size:14px;white-space:nowrap}
+.pr b{font-size:18px;font-weight:600;white-space:nowrap}
+.pr b.dc{border:1.5px solid var(--brt);color:var(--brt);padding:1px 8px;border-radius:6px}
+.add{margin-top:10px;min-height:42px;border:0;background:var(--sf);border-radius:8px;cursor:pointer;font-weight:500}
+.add:hover{background:var(--br);color:#fff}
+.coll{background:linear-gradient(110deg,var(--br2),var(--br));border-radius:16px;padding:24px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,3fr);gap:20px;align-items:center;color:#fff}
+.coll .pill{display:inline-block;background:rgba(255,255,255,.14);border-radius:999px;padding:3px 12px;font-size:13px;margin-bottom:10px}
+.coll h2{font-size:clamp(30px,3vw,40px);margin-bottom:16px;font-weight:500}
+.wbtn{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:999px;background:#fff;color:var(--br);font-weight:500}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.tile{position:relative;border-radius:12px;overflow:hidden;aspect-ratio:16/10;background:linear-gradient(160deg,#f6efe8,#e3d4c6);display:grid;place-items:center}
+.tile svg{width:62%;height:auto;max-height:84%}
+.tile span{position:absolute;left:10px;right:10px;bottom:10px;background:rgba(255,255,255,.94);color:#221a1c;border-radius:8px;padding:8px 12px;font-size:14px;display:flex;justify-content:space-between}
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.ban{background:linear-gradient(90deg,var(--br2),var(--br),var(--br2));color:#f6e2b0;font-family:"Cormorant Garamond",serif;font-size:clamp(20px,2.4vw,28px);font-weight:600;letter-spacing:.06em;text-transform:uppercase;text-align:center;padding:12px;border-radius:10px;margin-bottom:14px;display:block}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 26px;border-radius:8px;border:1px solid transparent;background:var(--br);color:#fff;font-weight:500;cursor:pointer;white-space:nowrap}
+.btn:hover{background:var(--br2)}
+.btn.gh{background:none;border-color:var(--ln);color:var(--ink)}
+.btn:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,button:focus-visible{outline:2px solid var(--go);outline-offset:2px}
+.tools{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:20px}
+select{min-height:44px;padding:0 12px;border:1px solid var(--ln);border-radius:8px;background:var(--cd);font-size:16px}
+.crumb{font-size:14px;color:var(--mut);padding-top:18px}
+.crumb a:hover{color:var(--brt)}
+.pd{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:44px;padding-block:20px 44px}
+.pd .im{border-radius:16px;aspect-ratio:1;display:grid;place-items:center;background:linear-gradient(160deg,#f6efe8,#e9ddd2);position:relative}
+.pd .im svg{width:80%;height:80%}
+.pd h1{font-size:clamp(32px,3.4vw,44px);margin:6px 0 12px}
+.pd .pr b{font-size:28px}
+.ins{font-size:14px;color:var(--mut);margin:6px 0 18px}
+.opts{display:flex;gap:10px;flex-wrap:wrap;margin:8px 0 18px}
+.opt{min-height:44px;padding:0 18px;border:1px solid var(--ln);border-radius:8px;background:var(--cd);cursor:pointer}
+.opt.on{border-color:var(--brt);color:var(--brt);box-shadow:inset 0 0 0 1px var(--brt)}
+.qty{display:inline-flex;border:1px solid var(--ln);border-radius:8px;align-items:center;background:var(--cd)}
+.qty button{width:44px;height:44px;border:0;background:none;cursor:pointer;font-size:20px}
+.qty span{min-width:28px;text-align:center;font-variant-numeric:tabular-nums}
+.buy{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:22px}
+.buy .btn{flex:1}
+.spec{border-top:1px solid var(--ln);margin:0}
+.spec div{display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-bottom:1px solid var(--ln);font-size:15px}
+.spec dt{color:var(--mut)}.spec dd{margin:0}
+.co2{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:32px;padding-block:26px 56px;align-items:start}
+.co2 h1{font-size:clamp(32px,3.4vw,42px);margin-bottom:16px}
+.line{display:grid;grid-template-columns:96px minmax(0,1fr) auto;gap:16px;align-items:center;padding:16px 0;border-bottom:1px solid var(--ln)}
+.line .im{background:linear-gradient(160deg,#f6efe8,#e9ddd2);border-radius:10px;aspect-ratio:1;display:grid;place-items:center}
+.line .im svg{width:80%;height:80%}
+.line h3{font-family:Jost,sans-serif;font-size:16px;font-weight:500}
+.line small{color:var(--mut)}
+.rm{border:0;background:none;color:var(--mut);cursor:pointer;text-decoration:underline;padding:8px 0;font-size:14px}
+.sum{background:var(--cd);border:1px solid var(--ln);border-radius:14px;padding:22px;position:sticky;top:150px}
+.sum h2{font-size:26px;margin-bottom:12px}
+.row{display:flex;justify-content:space-between;gap:12px;padding:6px 0}
+.row span:last-child{white-space:nowrap;font-variant-numeric:tabular-nums}
+.row.tot{border-top:1px solid var(--ln);margin-top:8px;padding-top:12px;font-size:19px;font-weight:600}
+.bar{height:6px;background:var(--ln);border-radius:3px;margin:6px 0 14px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--br)}
+.cpn{display:flex;gap:8px;margin:12px 0 4px}
+.cpn input{flex:1}
+.fld{display:flex;flex-direction:column;gap:5px;margin-bottom:14px}
+.fld label{font-size:14px;font-weight:500}
+input.t{min-height:46px;padding:0 14px;border:1px solid var(--ln);border-radius:8px;background:var(--cd);font-size:16px;width:100%}
+input.t.bad{border-color:var(--er)}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 14px}
+.g3{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1fr);gap:0 14px}
+fieldset{border:1px solid var(--ln);border-radius:14px;padding:20px;margin:0 0 20px;background:var(--cd)}
+legend{font-family:"Cormorant Garamond",serif;font-size:24px;font-weight:600;padding:0 6px}
+.demo{background:color-mix(in srgb,var(--go) 16%,var(--bg));border:1px solid color-mix(in srgb,var(--go) 50%,var(--bg));border-radius:10px;padding:12px 16px;font-size:14px;margin-bottom:20px}
+.card{aspect-ratio:1.586;max-width:340px;border-radius:16px;background:linear-gradient(135deg,#8e1a2e,#4a0814);color:#fff;padding:20px;display:flex;flex-direction:column;justify-content:space-between;margin-bottom:18px;font-variant-numeric:tabular-nums}
+.card .n{font-size:21px;letter-spacing:.08em}
+.card .b{display:flex;justify-content:space-between;font-size:14px;text-transform:uppercase}
+.tk{display:grid;gap:8px;margin-top:6px}
+.tk label{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;border:1px solid var(--ln);border-radius:8px;padding:10px 14px;cursor:pointer;min-height:46px}
+.tk label:has(input:checked){border-color:var(--brt)}
+.tk em{font-style:normal;color:var(--mut);font-size:14px}
+.err{color:var(--er);font-size:14px;min-height:20px}
+.chk{display:flex;gap:10px;align-items:flex-start;font-size:14px;margin:6px 0 16px}
+.chk input{width:20px;height:20px;flex:none;margin-top:1px;accent-color:var(--br)}
+.ok{text-align:center;padding-block:56px 72px;max-width:640px;margin:0 auto}
+.ok svg{width:180px;height:180px}
+.ok h1{font-size:clamp(34px,4vw,48px);margin:10px 0 12px}
+.ok p{color:var(--mut)}
+.empty{text-align:center;padding:48px 0}
+.empty svg{width:140px;height:140px}
+.modal{position:fixed;inset:0;background:rgba(20,8,12,.6);display:grid;place-items:center;z-index:50;padding:16px;animation:fd .25s}
+@keyframes fd{from{opacity:0}}
+.modal>div{background:var(--cd);border-radius:16px;padding:26px;width:min(420px,100%);max-height:calc(100% - 32px);overflow:auto}
+.modal h2{font-size:28px;margin-bottom:8px}
+.modal .bank{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--ln);padding-bottom:12px;margin-bottom:14px;font-size:14px;color:var(--mut)}
+.modal>.pop{width:min(760px,100%);padding:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);position:relative;overflow:hidden;animation:up .35s ease-out}
+@keyframes up{from{transform:translateY(24px) scale(.97)}}
+.pop .lf{background:radial-gradient(ellipse at 50% 30%,#9a1f33,#5a0d1b);color:#f6e2b0;text-align:center;padding:30px 20px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.pop .lf svg{width:62%;max-width:200px}
+.pop .lf strong{font-family:"Cormorant Garamond",serif;font-size:64px;line-height:1;margin-top:8px}
+.pop .lf span{font-size:15px;letter-spacing:.14em;text-transform:uppercase}
+.pop .rt{padding:34px 28px 26px}
+.pop h2{font-size:34px;margin-bottom:10px}
+.pop p{color:var(--mut);margin:0 0 16px}
+.pop .x{position:absolute;top:8px;right:8px;width:44px;height:44px;border:0;border-radius:50%;background:var(--cd);cursor:pointer;font-size:22px;line-height:1;z-index:1}
+.pop .x:hover{background:var(--sf)}
+.cbox{display:flex;align-items:center;justify-content:space-between;gap:10px;border:2px dashed var(--brt);border-radius:10px;padding:10px 10px 10px 16px;margin:6px 0 14px;font-size:22px;font-weight:600;letter-spacing:.08em;color:var(--brt)}
+.lk{border:0;background:none;color:var(--mut);text-decoration:underline;cursor:pointer;padding:10px 0;font-size:14px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(120px);background:var(--ink);color:var(--bg);padding:12px 20px;border-radius:999px;transition:transform .3s;z-index:60;white-space:nowrap;max-width:calc(100% - 32px);overflow:hidden;text-overflow:ellipsis}
+.toast.on{transform:translateX(-50%) translateY(0)}
+footer{background:var(--br2);color:#f3e6e2;margin-top:24px}
+.ft{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(3,minmax(0,1fr));gap:28px;padding-block:44px}
+.ft h4{margin:0 0 10px;font-weight:600;color:#f6e2b0}
+.ft a,.ft p,.ft button.lk{display:block;color:#e2cdc8;font-size:15px;margin:0 0 6px;padding:0;text-align:left}
+.ft a:hover{color:#fff}
+.pay{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.pay span{border:1px solid rgba(255,255,255,.3);border-radius:6px;padding:3px 9px;font-size:13px;font-weight:600}
+.legal{border-top:1px solid rgba(255,255,255,.18);padding-block:16px;font-size:13px;color:#d8bfba;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+@media(max-width:1000px){.track>*{flex-basis:calc((100% - 32px)/3)}.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.perks nav,.tg{display:none}.coll{grid-template-columns:minmax(0,1fr)}.duo{grid-template-columns:minmax(0,1fr)}.co2{grid-template-columns:minmax(0,1fr)}.sum{position:static}.ft{grid-template-columns:repeat(2,minmax(0,1fr))}.ib span{display:none}.ib{min-width:44px;min-height:44px;justify-content:center}.bdg{right:0}}
+@media(max-width:600px){.hd{grid-template-columns:minmax(0,1fr) auto;gap:10px}.srch{grid-column:1/-1;grid-row:2;max-width:none}.logo{font-size:23px}.perks .pk:nth-child(n+3){display:none}.start{grid-template-columns:minmax(0,1fr);gap:10px}.th{flex-basis:78px}.th i{width:78px;height:78px}.hero{min-height:380px}.track>*{flex-basis:72%}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.tiles{grid-template-columns:minmax(0,1fr);}.tile{aspect-ratio:16/8}.pd{grid-template-columns:minmax(0,1fr);gap:22px}.line{grid-template-columns:72px minmax(0,1fr)}.line>div:last-child{grid-column:2}.g3{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.g3 .fld:first-child{grid-column:1/-1}.modal>.pop{grid-template-columns:minmax(0,1fr)}.pop .lf{padding:20px;flex-direction:row;gap:14px}.pop .lf svg{width:90px}.pop .lf strong{font-size:44px;margin:0}.pop .rt{padding:22px 20px}.pc h3{font-size:14px}.lbl b{font-size:11.5px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<radialGradient id="gP" cx=".38" cy=".32" r=".8"><stop offset="0" stop-color="#ffffff"/><stop offset=".7" stop-color="#f7f5f2"/><stop offset="1" stop-color="#e2dcd6"/></radialGradient>
+<radialGradient id="gW" cx=".6" cy=".65" r=".7"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#f0ece7"/></radialGradient>
+<radialGradient id="gS" cx=".5" cy=".5" r=".5"><stop offset=".72" stop-color="#2a1015" stop-opacity=".22"/><stop offset="1" stop-color="#2a1015" stop-opacity="0"/></radialGradient>
+<linearGradient id="gG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ead08a"/><stop offset=".5" stop-color="#b8893a"/><stop offset="1" stop-color="#dcb866"/></linearGradient>
+</defs></svg>
+<button class="kup" id="kup"><span class="wrap"><small>Porselen ürünlerde 1.500 TL ve üzeri alışverişlerde</small><strong>250 TL İNDİRİM</strong><em>KUPON KODU: AYLA250</em></span></button>
+<div class="perks"><div class="wrap">
+<span class="tg">Sofranız özen ister</span>
+<div class="pk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7z"/><circle cx="7" cy="17.5" r="1.5"/><circle cx="17" cy="17.5" r="1.5"/></svg><div><b>Kargo bedava</b><span>1.500 TL ve üzeri alışverişlerde</span></div></div>
+<div class="pk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 12a8 8 0 1 0 3-6.2M4 4v4h4"/></svg><div><b>30 gün kolay iade</b><span>İçiniz rahat olsun</span></div></div>
+<div class="pk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18"/></svg><div><b>Peşin fiyatına 3 taksit</b><span>Tüm kredi kartlarına</span></div></div>
+<nav><a href="#indirim">Kampanyalar</a><a href="#home">Yardım merkezi</a><a href="#home">Sipariş takibi</a></nav>
+</div></div>
+<header><div class="wrap">
+<div class="hd">
+<a class="logo" href="#home" aria-label="Ayla Porselen ana sayfa">AYLA PORSELEN<small>KÜTAHYA · 1987</small></a>
+<form class="srch" id="sf" role="search"><input id="q" type="search" placeholder="Lale çini tabak" aria-label="Ürün ara"><button aria-label="Ara"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></button></form>
+<div class="icons">
+<a class="ib" href="#indirim" aria-label="Fırsatlar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.5"/></svg><span>Fırsatlar</span></a>
+<button class="ib" id="lgn" aria-label="Giriş yap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg><span>Giriş yap</span></button>
+<a class="ib" href="#tum" aria-label="Favorilerim"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg><span>Favorilerim</span></a>
+<a class="ib" href="#sepet" aria-label="Sepetim"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 8h14l-1.2 11.2a1 1 0 0 1-1 .8H7.2a1 1 0 0 1-1-.8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span>Sepetim</span><b class="bdg" id="cc" hidden>0</b></a>
+</div></div>
+<nav class="mnav" id="nav"></nav>
+</div></header>
+<main id="app"></main>
+<footer><div class="wrap">
+<div class="ft">
+<div><a class="logo" href="#home" style="color:#f6e2b0">AYLA PORSELEN</a><p style="margin-top:12px">Kütahya atölyelerinde sırlanan, bulaşık makinesine dayanıklı sert porselen tabaklar.</p><div class="pay"><span>VISA</span><span>Mastercard</span><span>Troy</span><span>iyzico</span></div></div>
+<div><h4>Alışveriş</h4><a href="#k-yemek">Yemek tabakları</a><a href="#k-servis">Servis tabakları</a><a href="#k-takim">Yemek takımları</a><a href="#indirim">Kampanyalar</a></div>
+<div><h4>Yardım</h4><a href="#home">Sipariş takibi</a><a href="#home">İade ve değişim</a><a href="#home">Mesafeli satış sözleşmesi</a><a href="#home">KVKK aydınlatma metni</a></div>
+<div><h4>İletişim</h4><p>0 (555) 123 45 67</p><p>destek@aylaporselen.com.tr</p><p>Hafta içi 09.00–18.00</p><button class="lk" id="rp">Kampanya pop-up'ını tekrar göster</button></div>
+</div>
+<div class="legal"><span>© 2026 Ayla Porselen</span><span>Bu bir demo mağazadır. Marka adı, ürünler ve fiyatlar örnektir, gerçek ödeme alınmaz.</span></div>
+</div></footer>
+<div class="toast" id="toast" role="status"></div>
+<div id="mdl"></div>
+<script>
+{
+const C={co:'#1e4fa8',go:'#b8893a',gr:'#2f6b4f',ro:'#a3304f',bk:'#262a33',sl:'#8a8f9c',br:'#7a1426'};
+const CATS=[['takim','Yemek Takımları'],['yemek','Yemek Tabakları'],['servis','Servis Tabakları'],['pasta','Pasta ve Tatlı'],['kahvalti','Kahvaltı']];
+const P=[
+{id:'p1',n:'Lale Çini Yemek Tabağı 27 cm',c:'yemek',p:'cini',k:C.co,f:649,o:799,t:'Çok satan',d:27},
+{id:'p2',n:'Altın Yaldız Servis Tabağı 32 cm',c:'servis',p:'altin',k:C.go,f:1290,d:32},
+{id:'p3',n:'Mavi Nokta Pasta Tabağı 21 cm',c:'pasta',p:'nokta',k:C.co,f:389,d:21},
+{id:'p4',n:'Bahçe Botanik Yemek Tabağı 27 cm',c:'yemek',p:'botanik',k:C.gr,f:589,t:'Yeni',d:27},
+{id:'p5',n:'Gül Kurusu Dalga Tatlı Tabağı 19 cm',c:'pasta',p:'dalga',k:C.ro,f:349,d:19},
+{id:'p6',n:'Kobalt Çizgi Servis Tabağı 31 cm',c:'servis',p:'cizgi',k:C.co,f:1090,o:1290,d:31},
+{id:'p7',n:'Saray Çini 24 Parça Yemek Takımı',c:'takim',p:'cini',k:C.co,f:8990,o:10990,t:'Çok satan',set:1,d:27},
+{id:'p8',n:'Kırık Beyaz Dalga Kahvaltı Tabağı 23 cm',c:'kahvalti',p:'dalga',k:C.sl,f:429,d:23},
+{id:'p9',n:'Altın Hat 18 Parça Yemek Takımı',c:'takim',p:'altin',k:C.go,f:6490,o:7490,set:1,d:27},
+{id:'p10',n:'Zeytin Dalı Servis Tabağı 33 cm',c:'servis',p:'botanik',k:C.gr,f:1190,t:'Yeni',d:33},
+{id:'p11',n:'Gece Nokta Kahvaltı Tabağı 23 cm',c:'kahvalti',p:'nokta',k:C.bk,f:459,d:23},
+{id:'p12',n:'Bordo Çizgi Pasta Tabağı 21 cm',c:'pasta',p:'cizgi',k:C.br,f:399,o:469,d:21},
+{id:'p13',n:'Yılbaşı Bordo Yaldız 18 Parça Takım',c:'takim',p:'cizgi',k:C.br,f:5790,o:7290,t:'Yılbaşına özel',set:1,d:27},
+{id:'p14',n:'Kar Tanesi Servis Tabağı 30 cm',c:'servis',p:'nokta',k:C.br,f:890,o:1090,t:'Yılbaşına özel',d:30}];
+const DESC={cini:'Osmanlı çini sanatından ilham alan lale motifleri kenar boyunca tekrar eder. Kobalt mavisi sır altı boyadır, yıllarca solmaz.',altin:'İnce 24 ayar altın yaldız hat, beyaz sırın sadeliğini davet sofralarına taşır. Yaldızlı ürünler elde yıkanmalıdır.',nokta:'Kenarda iki sıra halinde dizilen noktalar sofraya hafif ve neşeli bir ritim verir. Günlük kullanım için tasarlandı.',botanik:'Yaprak ve dal motifleri kenarda çelenk gibi döner. Sırın altındaki desen çizilmez ve bulaşık makinesinde solmaz.',dalga:'Dalgalı kenar formu ışığı yumuşak bir gölgeyle kırar. Desensiz yüzeyi her sunuma eşlik eder.',cizgi:'Kenarı saran ince çizgi bandı modern ve grafik bir görünüm sağlar. Diğer desenlerle kolayca karışır.'};
+const COUPONS={AYLA250:{t:'250 TL indirim',min:1500,f:s=>250},HOSGELDIN10:{t:'%10 hoş geldin indirimi',min:0,f:s=>Math.round(s*10)/100},PORSELEN10:{t:'%10 indirim',min:0,f:s=>Math.round(s*10)/100}};
+const tl=n=>n.toLocaleString('tr-TR',{minimumFractionDigits:2,maximumFractionDigits:2})+' TL';
+const tl0=n=>n.toLocaleString('tr-TR',{maximumFractionDigits:2})+' TL';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const get=id=>P.find(p=>p.id===id);
+const vp=(p,v)=>v&&!p.set?Math.round(p.f*5.5/10)*10-10:p.f;
+const vn=(p,v)=>p.set?'Takım':v?'6’lı set':'Tekli';
+
+function plate(p,k){
+  let s='<ellipse cx="104" cy="110" rx="98" ry="96" fill="url(#gS)"/>';
+  if(p==='dalga'){let d='';for(let i=0;i<=96;i++){const a=i/96*Math.PI*2,r=91+2.6*Math.cos(a*24);d+=(i?'L':'M')+(100+r*Math.cos(a)).toFixed(1)+' '+(100+r*Math.sin(a)).toFixed(1)}s+=`<path d="${d}Z" fill="url(#gP)" stroke="#d9d2cb" stroke-width=".8"/>`}
+  else s+='<circle cx="100" cy="100" r="92" fill="url(#gP)" stroke="#d9d2cb" stroke-width=".8"/>';
+  s+='<circle cx="100" cy="100" r="62" fill="url(#gW)" stroke="#e8e2dc" stroke-width="1.4"/><path d="M48 70a62 62 0 0 1 40-30" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" opacity=".9"/>';
+  const ring=(n,fn)=>{let o='';for(let i=0;i<n;i++)o+=`<g transform="rotate(${i*360/n} 100 100)">${fn(i)}</g>`;return o};
+  if(p==='cini')s+=ring(12,()=>`<path d="M100 14c-5 5-5 11 0 15 5-4 5-10 0-15z" fill="${k}"/><path d="M100 31v9M100 36c-4-1-7 1-8 5 4 0 7-2 8-5zm0 0c4-1 7 1 8 5-4 0-7-2-8-5z" fill="${k}" stroke="${k}" stroke-width="1.2"/>`)+ring(12,()=>`<circle cx="100" cy="24" r="2" fill="${k}" transform="rotate(15 100 100)"/>`)+`<circle cx="100" cy="100" r="89" fill="none" stroke="${k}" stroke-width="2"/><circle cx="100" cy="100" r="44" fill="none" stroke="${k}" stroke-width=".8" opacity=".5"/>`+ring(8,()=>`<path d="M100 72c-5 6-5 13 0 18 5-5 5-12 0-18z" fill="${k}" opacity=".85"/>`)+`<circle cx="100" cy="100" r="6" fill="${k}"/>`;
+  if(p==='altin')s+=`<circle cx="100" cy="100" r="88" fill="none" stroke="url(#gG)" stroke-width="2.6"/><circle cx="100" cy="100" r="84" fill="none" stroke="url(#gG)" stroke-width=".8"/><circle cx="100" cy="100" r="64" fill="none" stroke="url(#gG)" stroke-width="1.2"/>`;
+  if(p==='nokta')s+=ring(36,()=>`<circle cx="100" cy="17" r="2.6" fill="${k}"/>`)+ring(24,()=>`<circle cx="100" cy="28" r="1.8" fill="${k}" opacity=".7" transform="rotate(7.5 100 100)"/>`);
+  if(p==='botanik')s+=ring(18,()=>`<path d="M100 22q8-3 12 3-7 3-12-3z" fill="${k}"/><path d="M100 22q-6 4-4 11 6-4 4-11z" fill="${k}" opacity=".7"/>`)+`<circle cx="100" cy="100" r="80" fill="none" stroke="${k}" stroke-width=".8"/><path d="M86 112q14-30 30-36M98 96q-8-6-14-4 4 7 14 4zm8-10q2-9 9-11-1 8-9 11z" fill="${k}" stroke="${k}" stroke-width="1.2" opacity=".75"/>`;
+  if(p==='cizgi')s+=`<circle cx="100" cy="100" r="80" fill="none" stroke="${k}" stroke-width="9" stroke-dasharray="3 4.4"/><circle cx="100" cy="100" r="88" fill="none" stroke="${k}" stroke-width="1.6"/><circle cx="100" cy="100" r="72" fill="none" stroke="${k}" stroke-width="1"/>`;
+  if(p==='dalga')s+=`<circle cx="100" cy="100" r="80" fill="none" stroke="${k}" stroke-width="1" opacity=".55"/>`;
+  return `<svg viewBox="-6 -6 216 216" role="img" aria-label="Porselen tabak">${s}</svg>`;
+}
+const pl=pr=>plate(pr.p,pr.k);
+const inner=(p,k)=>plate(p,k).replace(/^<svg[^>]*>|<\/svg>$/g,'');
+
+let cart=[],coupon='',popSeen=false;
+try{cart=JSON.parse(localStorage.getItem('ayla-cart')||'[]').filter(l=>get(l.id));popSeen=sessionStorage.getItem('ayla-pop')==='1'}catch(e){}
+const save=()=>{try{localStorage.setItem('ayla-cart',JSON.stringify(cart))}catch(e){}badge()};
+const badge=()=>{const n=cart.reduce((a,l)=>a+l.q,0),b=document.getElementById('cc');b.textContent=n;b.hidden=!n};
+const totals=()=>{const sub=cart.reduce((a,l)=>a+vp(get(l.id),l.v)*l.q,0),c=COUPONS[coupon],dis=c&&sub>=c.min?c.f(sub):0,ship=sub-dis>=1500||!sub?0:79.9;return{sub,dis,ship,tot:sub-dis+ship}};
+let tt;const toast=m=>{const t=document.getElementById('toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2400)};
+const addCart=(id,v,q)=>{const l=cart.find(x=>x.id===id&&x.v===v);l?l.q+=q:cart.push({id,v,q});save();toast('Sepete eklendi: '+get(id).n)};
+const copy=c=>{const done=()=>toast('Kupon kodu kopyalandı: '+c);try{navigator.clipboard.writeText(c).then(done,done)}catch(e){done()}};
+
+const price=p=>`<div class="pr">${p.o?`<s>${tl(p.o)}</s><b class="dc">${tl(p.f)}</b>`:`<b>${tl(p.f)}</b>`}</div>`;
+const card=p=>`<div class="pc"><a href="#u-${p.id}" class="im"><div class="lbl"><b>${p.o?'%'+Math.round((1-p.f/p.o)*100)+' indirim':'&nbsp;'}</b>${p.t?`<b class="r">${p.t}</b>`:''}</div>${pl(p)}<div class="inst">PEŞİN FİYATINA 3 TAKSİT</div></a><div class="bd"><a href="#u-${p.id}"><h3>${p.n}</h3></a>${price(p)}<button class="add" data-add="${p.id}">Sepete ekle</button></div></div>`;
+const app=document.getElementById('app');
+document.getElementById('nav').innerHTML='<a href="#k-takim" class="hot" data-c="takim">Yılbaşı Sofrası</a>'+CATS.map(c=>`<a href="#k-${c[0]}" data-c="${c[0]}">${c[1]}</a>`).join('')+'<a href="#indirim" data-c="indirim">Kampanyalar</a><a href="#tum" data-c="tum">Tüm Ürünler</a>';
+
+function star(x,y,r,o){return`<path transform="translate(${x} ${y}) scale(${r})" d="M0-10L2.4-2.4 10 0 2.4 2.4 0 10-2.4 2.4-10 0-2.4-2.4z" fill="#e8c77a" opacity="${o}"/>`}
+function heroArt(){let s='<svg viewBox="0 0 1200 430" preserveAspectRatio="xMidYMid slice" aria-hidden="true">';let r=7;const rnd=()=>(r=r*16807%2147483647)/2147483647;
+ for(let i=0;i<40;i++)s+=star(rnd()*1200,rnd()*430,.2+rnd()*.5,.25+rnd()*.5);
+ s+=star(150,120,3.2,1)+star(1060,90,2.4,.95)+star(1010,330,1.6,.9)+star(230,330,1.4,.9);
+ const pos=[[40,330,260,"altin",C.go],[1170,300,300,"cini",C.co],[1060,440,200,"nokta",C.br],[170,480,220,"botanik",C.gr]];
+ for(const[x,y,w,p,k]of pos)s+=`<g transform="translate(${x-w/2} ${y-w/2})"><svg width="${w}" height="${w}" viewBox="-6 -6 216 216">${inner(p,k)}</svg></g>`;
+ s+='<circle cx="1180" cy="40" r="24" fill="#c9a45c"/><circle cx="1173" cy="33" r="7" fill="#fff" opacity=".35"/><path d="M1180 0v16" stroke="#c9a45c" stroke-width="2"/><circle cx="30" cy="60" r="16" fill="#b31f3a"/><circle cx="25" cy="55" r="5" fill="#fff" opacity=".3"/><path d="M30 0v44" stroke="#c9a45c" stroke-width="1.5"/>';
+ return s+'</svg>'}
+
+function home(){
+ const tick=Array(2).fill(Array(6).fill('<span>%30\'a varan indirimler</span><span>✦</span>').join('')).join('');
+ app.innerHTML=`<div class="wrap">
+ <section class="start"><h2><small>Sofranız için</small>Nereden başlayalım?</h2><div class="thumbs"><a class="th hl" href="#k-takim"><i>${plate('cizgi','#f1d79a')}</i>Yılbaşı Sofrası</a>${[['takim','cini',C.co,'Yemek Takımı'],['yemek','botanik',C.gr,'Yemek Tabağı'],['servis','altin',C.go,'Servis Tabağı'],['pasta','dalga',C.ro,'Pasta ve Tatlı'],['kahvalti','nokta',C.bk,'Kahvaltı'],['indirim','cizgi',C.br,'İndirimler'],['tum','nokta',C.co,'Çok Satanlar'],['tum','dalga',C.sl,'Hediyelik']].map(x=>`<a class="th" href="#${x[0]==='indirim'||x[0]==='tum'?x[0]:'k-'+x[0]}"><i>${plate(x[1],x[2])}</i>${x[3]}</a>`).join('')}</div></section>
+ <section><div class="hero">${heroArt()}<div class="tx"><h1>Yeni Yıl Sofrası</h1><div class="sub">porselenle başlar</div><p>Porselen ürünlerde 1.500 TL ve üzeri alışverişlerde</p><div class="big">250 TL İNDİRİM</div><button class="code" data-copy="AYLA250">KUPON KODU: AYLA250</button></div></div><div class="tick" aria-hidden="true"><div>${tick}</div></div></section>
+ <section class="band"><div class="sh"><h2>Haftanın fırsatları</h2><a href="#indirim">Tümünü gör</a></div>${rail('r1',P.filter(p=>p.o))}</section>
+ <section><div class="coll"><div><span class="pill">Yeni sezon</span><h2>Çini Koleksiyonu</h2><a class="wbtn" href="#tum">Koleksiyonu görüntüle</a></div><div class="tiles">${[['p7','Saray Çini Takımlar'],['p1','Lale Yemek Tabakları'],['p6','Kobalt Servis']].map(x=>{const p=get(x[0]);return`<a class="tile" href="#u-${p.id}">${pl(p)}<span>${x[1]}<b>→</b></span></a>`}).join('')}</div></div></section>
+ <section class="band"><div class="duo"><div><a class="ban" href="#k-takim">Takımlarda yılbaşı fırsatları</a><div class="two">${['p13','p9'].map(i=>card(get(i))).join('')}</div></div><div><a class="ban" href="#k-servis">Servis tabaklarında fırsatlar</a><div class="two">${['p14','p6'].map(i=>card(get(i))).join('')}</div></div></div></section>
+ <section class="band" style="padding-top:0"><div class="sh"><h2>Çok satanlar</h2><a href="#tum">Tümünü gör</a></div>${rail('r2',['p7','p1','p2','p4','p12','p10','p3','p11'].map(get))}</section>
+ </div>`;
+ bindRails();
+}
+function rail(id,items){return`<div class="rail"><div class="track" id="${id}" tabindex="0" aria-label="Ürün vitrini">${items.map(card).join('')}</div><div class="navb"><button data-rl="${id}" data-d="-1" aria-label="Önceki">←</button><button data-rl="${id}" data-d="1" aria-label="Sonraki">→</button></div></div>`}
+function bindRails(){app.querySelectorAll('[data-rl]').forEach(b=>b.onclick=()=>{const t=document.getElementById(b.dataset.rl);t.scrollBy({left:+b.dataset.d*t.clientWidth*.8})});app.querySelectorAll('.track').forEach(t=>t.onkeydown=e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();t.scrollBy({left:(e.key==='ArrowRight'?1:-1)*t.clientWidth*.8})}})}
+
+let sortBy='',lastQ='';
+function list(key,q){
+ let items=P,title='Tüm ürünler';
+ if(key==='indirim'){items=P.filter(p=>p.o);title='Kampanyalı ürünler'}
+ else if(key!=='tum'){items=P.filter(p=>p.c===key);title=(CATS.find(c=>c[0]===key)||[,''])[1]}
+ if(q){const t=q.toLocaleLowerCase('tr');items=items.filter(p=>p.n.toLocaleLowerCase('tr').includes(t)||p.p.includes(t));title=`“${esc(q)}” için sonuçlar`}
+ const arr=[...items];if(sortBy==='a')arr.sort((x,y)=>x.f-y.f);if(sortBy==='z')arr.sort((x,y)=>y.f-x.f);
+ app.innerHTML=`<div class="wrap"><div class="crumb"><a href="#home">Ana sayfa</a> / ${title}</div><div class="band" style="padding-top:16px"><div class="tools"><h1 style="font-size:clamp(32px,3.4vw,42px)">${title}</h1><label style="display:flex;gap:10px;align-items:center"><span style="font-size:14px;color:var(--mut)">${arr.length} ürün</span><select id="sort" aria-label="Sırala"><option value="">Önerilen</option><option value="a">Fiyat: artan</option><option value="z">Fiyat: azalan</option></select></label></div>${arr.length?`<div class="grid">${arr.map(card).join('')}</div>`:`<div class="empty">${plate('dalga',C.sl)}<p>Aramanıza uyan ürün bulunamadı.</p><a class="btn" href="#tum">Tüm ürünleri gör</a></div>`}</div></div>`;
+ const s=document.getElementById('sort');s.value=sortBy;s.onchange=()=>{sortBy=s.value;list(key,q)};
+}
+
+function product(id){
+ const p=get(id);if(!p)return home();let v=0,q=1;
+ const cat=CATS.find(c=>c[0]===p.c)[1];
+ const draw=()=>{const pr=vp(p,v);
+ app.innerHTML=`<div class="wrap"><div class="crumb"><a href="#home">Ana sayfa</a> / <a href="#k-${p.c}">${cat}</a> / ${p.n}</div><div class="pd"><div class="im"><div class="lbl">${p.o?`<b>%${Math.round((1-p.f/p.o)*100)} indirim</b>`:'<b>&nbsp;</b>'}${p.t?`<b class="r">${p.t}</b>`:''}</div>${pl(p)}</div><div><span style="color:var(--brt);font-weight:500">${cat}</span><h1>${p.n}</h1><div class="pr">${p.o&&!v?`<s>${tl(p.o)}</s><b class="dc">${tl(pr)}</b>`:`<b>${tl(pr)}</b>`}</div><div class="ins">Peşin fiyatına 3 taksit: 3 × ${tl(pr/3)}</div>
+ ${p.set?'':`<div style="font-weight:500">Adet</div><div class="opts"><button class="opt ${v?'':'on'}" data-v="0">Tekli</button><button class="opt ${v?'on':''}" data-v="1">6’lı set · ${tl(vp(p,1))}</button></div>`}
+ <div class="buy"><div class="qty"><button id="qm" aria-label="Azalt">−</button><span id="qv">${q}</span><button id="qp" aria-label="Arttır">+</button></div><button class="btn" id="ab">Sepete ekle</button></div>
+ <div class="demo" style="margin-bottom:16px">1.500 TL ve üzeri alışverişte <b>AYLA250</b> koduyla 250 TL indirim.</div>
+ <p style="color:var(--mut)">${DESC[p.p]}</p>
+ <dl class="spec"><div><dt>Malzeme</dt><dd>Sert porselen, sır altı boya</dd></div><div><dt>Çap</dt><dd>${p.d} cm</dd></div>${p.set?`<div><dt>İçerik</dt><dd>${p.n.includes('24')?'6 kişilik, 24 parça':'6 kişilik, 18 parça'}</dd></div>`:''}<div><dt>Bulaşık makinesi</dt><dd>${p.p==='altin'?'Elde yıkayın':'Uygun'}</dd></div><div><dt>Mikrodalga</dt><dd>${p.p==='altin'?'Uygun değil':'Uygun'}</dd></div><div><dt>Kargo</dt><dd>1–3 iş günü</dd></div></dl></div></div>
+ <div class="band" style="padding-top:0"><div class="sh"><h2>Bunlar da hoşunuza gidebilir</h2></div>${rail('r3',P.filter(x=>x.id!==p.id&&(x.c===p.c||x.p===p.p)).concat(P).filter((x,i,a)=>x.id!==p.id&&a.indexOf(x)===i).slice(0,8))}</div></div>`;
+ bindRails();
+ app.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{v=+b.dataset.v;draw()});
+ document.getElementById('qm').onclick=()=>{q=Math.max(1,q-1);document.getElementById('qv').textContent=q};
+ document.getElementById('qp').onclick=()=>{q=Math.min(20,q+1);document.getElementById('qv').textContent=q};
+ document.getElementById('ab').onclick=()=>addCart(p.id,v,q);
+ };draw();
+}
+
+function summary(btn){const t=totals(),left=1500-(t.sub-t.dis),c=COUPONS[coupon];return`<aside class="sum"><h2>Sipariş özeti</h2>${left>0&&t.sub?`<div style="font-size:14px">Ücretsiz kargo için <b>${tl(left)}</b> daha ekleyin</div><div class="bar"><i style="width:${Math.min(100,(t.sub-t.dis)/15)}%"></i></div>`:''}<div class="row"><span>Ara toplam</span><span>${tl(t.sub)}</span></div>${t.dis?`<div class="row" style="color:var(--ok)"><span>${c.t} (${coupon})</span><span>−${tl(t.dis)}</span></div>`:''}${c&&!t.dis?`<div class="row" style="color:var(--mut);font-size:14px"><span>${coupon} için en az ${tl0(c.min)} gerekir</span></div>`:''}<div class="row"><span>Kargo</span><span>${t.ship?tl(t.ship):'Ücretsiz'}</span></div><div class="row tot"><span>Toplam</span><span>${tl(t.tot)}</span></div>${btn}</aside>`}
+
+function cartView(){
+ if(!cart.length){app.innerHTML=`<div class="wrap empty">${plate('dalga',C.sl)}<h1 style="font-size:36px;margin:10px 0">Sepetiniz boş</h1><p style="color:var(--mut)">Sofranıza yakışacak tabakları keşfedin.</p><a class="btn" href="#indirim">Fırsatları gör</a></div>`;return}
+ app.innerHTML=`<div class="wrap co2"><div><h1>Sepetim</h1>${cart.map((l,i)=>{const p=get(l.id);return`<div class="line"><a href="#u-${p.id}" class="im">${pl(p)}</a><div><h3>${p.n}</h3><small>${vn(p,l.v)} · ${tl(vp(p,l.v))}</small><div style="display:flex;gap:14px;align-items:center;margin-top:6px"><div class="qty"><button data-m="${i}" aria-label="Azalt">−</button><span>${l.q}</span><button data-p="${i}" aria-label="Arttır">+</button></div><button class="rm" data-r="${i}">Kaldır</button></div></div><div style="font-weight:600;white-space:nowrap">${tl(vp(p,l.v)*l.q)}</div></div>`}).join('')}</div>
+ ${summary(`<div class="cpn"><input class="t" id="cp" placeholder="Kupon kodu" aria-label="Kupon kodu" value="${coupon}"><button class="btn gh" id="cpb" style="padding:0 16px">Uygula</button></div><div class="err" id="cpe"></div><a class="btn" href="#odeme" style="width:100%">Ödemeye geç</a><p style="font-size:13px;color:var(--mut);margin:10px 0 0">Demo kuponlar: AYLA250, HOSGELDIN10</p>`)}</div>`;
+ app.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{const l=cart[b.dataset.m];l.q>1?l.q--:cart.splice(b.dataset.m,1);save();cartView()});
+ app.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{cart[b.dataset.p].q++;save();cartView()});
+ app.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{cart.splice(b.dataset.r,1);save();cartView()});
+ document.getElementById('cpb').onclick=()=>{const c=document.getElementById('cp').value.trim().toLocaleUpperCase('tr').replace('İ','I');if(COUPONS[c]){coupon=c;cartView();toast(COUPONS[c].t+' eklendi')}else document.getElementById('cpe').textContent='Geçersiz kupon kodu'};
+}
+
+const luhn=n=>{let s=0,d=false;for(let i=n.length-1;i>=0;i--){let x=+n[i];if(d){x*=2;if(x>9)x-=9}s+=x;d=!d}return n.length>=15&&s%10===0};
+function checkout(){
+ if(!cart.length){location.hash='sepet';return}
+ const t=totals(),fld=(id,l,ty='text',ph='',ac='')=>`<div class="fld"><label for="${id}">${l}</label><input class="t" id="${id}" type="${ty}" placeholder="${ph}" autocomplete="${ac}"></div>`;
+ const tks=[[1,0],[2,0],[3,0],[6,.0649],[9,.0989]];
+ app.innerHTML=`<div class="wrap co2"><form id="cf" novalidate><h1>Ödeme</h1><div class="demo"><b>Demo ödeme ekranı.</b> Kart bilgileri hiçbir yere gönderilmez ve gerçek tahsilat yapılmaz. Canlı sitede bu adım iyzico ya da PayTR altyapısıyla çalışır. Test kartı: 5528 7900 0000 0008, SKT 12/30, CVC 123.</div>
+ <fieldset><legend>Teslimat bilgileri</legend><div class="g2">${fld('ad','Ad soyad','text','Ayşe Yılmaz','name')}${fld('tel','Telefon','tel','05xx xxx xx xx','tel')}</div>${fld('mail','E-posta','email','ornek@eposta.com','email')}<div class="g2">${fld('il','İl','text','İstanbul','address-level1')}${fld('ilce','İlçe','text','Kadıköy','address-level2')}</div>${fld('adr','Açık adres','text','Mahalle, sokak, bina ve daire no','street-address')}</fieldset>
+ <fieldset><legend>Kart bilgileri</legend><div class="card"><div style="display:flex;justify-content:space-between"><span>Ayla Porselen</span><span id="cb">KART</span></div><div class="n" id="cn">•••• •••• •••• ••••</div><div class="b"><span id="ch">AD SOYAD</span><span id="ce">AA/YY</span></div></div>
+ ${fld('kn','Kart üzerindeki isim','text','','cc-name')}<div class="g3">${fld('kno','Kart numarası','text','0000 0000 0000 0000','cc-number')}${fld('skt','Son kullanma','text','AA/YY','cc-exp')}${fld('cvc','CVC','text','000','cc-csc')}</div>
+ <div style="font-weight:500;margin-top:4px">Taksit seçenekleri</div><div class="tk">${tks.map((k,i)=>{const tot=t.tot*(1+k[1]);return`<label><input type="radio" name="tk" value="${i}" ${i?'':'checked'}><span>${k[0]===1?'Tek çekim':k[0]+' taksit'}${!k[1]&&k[0]>1?' <em>peşin fiyatına</em>':''}</span><span style="white-space:nowrap">${k[0]>1?k[0]+' × '+tl(tot/k[0]):tl(tot)}</span></label>`}).join('')}</div></fieldset>
+ <label class="chk"><input type="checkbox" id="ok1"><span>Ön bilgilendirme formunu ve mesafeli satış sözleşmesini okudum, onaylıyorum.</span></label><div class="err" id="fe"></div><button class="btn" style="width:100%" id="payb">${tl(t.tot)} öde</button></form>
+ ${summary(cart.map(l=>{const p=get(l.id);return`<div class="row" style="font-size:14px"><span>${l.q} × ${p.n}</span><span>${tl(vp(p,l.v)*l.q)}</span></div>`}).join(''))}</div>`;
+ const $=id=>document.getElementById(id);
+ $('kno').oninput=e=>{const d=e.target.value.replace(/\D/g,'').slice(0,16);e.target.value=d.replace(/(.{4})/g,'$1 ').trim();$('cn').textContent=(d+'•'.repeat(16-d.length)).replace(/(.{4})/g,'$1 ').trim();$('cb').textContent=d[0]==='4'?'VISA':d[0]==='5'?'MASTERCARD':d[0]==='9'?'TROY':'KART'};
+ $('skt').oninput=e=>{let d=e.target.value.replace(/\D/g,'').slice(0,4);if(d.length>2)d=d.slice(0,2)+'/'+d.slice(2);e.target.value=d;$('ce').textContent=d||'AA/YY'};
+ $('cvc').oninput=e=>e.target.value=e.target.value.replace(/\D/g,'').slice(0,4);
+ $('kn').oninput=e=>$('ch').textContent=e.target.value.toLocaleUpperCase('tr')||'AD SOYAD';
+ $('cf').onsubmit=e=>{e.preventDefault();const bad=[];
+  const chk=(id,ok)=>{$(id).classList.toggle('bad',!ok);if(!ok)bad.push(id)};
+  chk('ad',$('ad').value.trim().length>3);chk('tel',$('tel').value.replace(/\D/g,'').length>=10);chk('mail',/^\S+@\S+\.\S+$/.test($('mail').value));chk('il',$('il').value.trim());chk('ilce',$('ilce').value.trim());chk('adr',$('adr').value.trim().length>8);chk('kn',$('kn').value.trim().length>3);chk('kno',luhn($('kno').value.replace(/\D/g,'')));
+  const m=$('skt').value.match(/^(\d\d)\/(\d\d)$/),now=new Date();chk('skt',!!m&&+m[1]>=1&&+m[1]<=12&&(2000+ +m[2])*12+ +m[1]>=now.getFullYear()*12+now.getMonth()+1);chk('cvc',$('cvc').value.length>=3);
+  if(bad.length){$('fe').textContent='Lütfen işaretli alanları kontrol edin.';$(bad[0]).focus();return}
+  if(!$('ok1').checked){$('fe').textContent='Devam etmek için sözleşmeyi onaylayın.';return}
+  $('fe').textContent='';secure(t.tot,$('tel').value.replace(/\D/g,'').slice(-2));
+ };
+}
+const mdl=document.getElementById('mdl'),closeM=()=>{mdl.innerHTML=''};
+function secure(tot,tail){
+ mdl.innerHTML=`<div class="modal" role="dialog" aria-modal="true" aria-labelledby="s3"><div><div class="bank"><b style="color:var(--ink)">3D Secure</b><span>Demo banka</span></div><h2 id="s3">Doğrulama kodu</h2><p style="color:var(--mut);font-size:15px;margin:0 0 14px">Sonu ${tail} ile biten telefonunuza gönderilen 6 haneli kodu girin. Demo kod: 283126</p><div class="row" style="margin-bottom:10px"><span>Tutar</span><b>${tl(tot)}</b></div><input class="t" id="otp" inputmode="numeric" maxlength="6" placeholder="••••••" aria-label="Doğrulama kodu" style="text-align:center;letter-spacing:.4em;font-size:20px"><div class="err" id="oe"></div><div style="display:flex;gap:10px"><button class="btn gh" id="oc" style="flex:1">Vazgeç</button><button class="btn" id="oo" style="flex:1">Onayla</button></div></div></div>`;
+ const o=document.getElementById('otp');o.focus();
+ document.getElementById('oc').onclick=closeM;
+ document.getElementById('oo').onclick=()=>{if(o.value!=='283126'){document.getElementById('oe').textContent='Kod hatalı, tekrar deneyin.';return}
+  const no='AP'+String(Date.now()).slice(-8),items=cart.reduce((a,l)=>a+l.q,0);closeM();cart=[];coupon='';save();lastOrder={no,tot,items};location.hash='siparis'};
+}
+function popup(){
+ mdl.innerHTML=`<div class="modal" id="pm" role="dialog" aria-modal="true" aria-labelledby="pt"><div class="pop"><button class="x" id="px" aria-label="Kapat">×</button><div class="lf">${plate('cini',C.co)}<div><strong>%10</strong><span>hoş geldin indirimi</span></div></div><div class="rt" id="pr"><h2 id="pt">Aramıza hoş geldiniz</h2><p>E-bültenimize katılın, ilk siparişinizde %10 indirim kazanın. Yeni koleksiyonlar ve kampanyalardan ilk siz haberdar olun.</p><form id="pf" novalidate><div class="fld"><label for="pe">E-posta adresiniz</label><input class="t" id="pe" type="email" placeholder="ornek@eposta.com" autocomplete="email"></div><label class="chk"><input type="checkbox" id="pk"><span>Kampanya e-postaları almayı ve KVKK aydınlatma metnini kabul ediyorum.</span></label><div class="err" id="perr"></div><button class="btn" style="width:100%">İndirim kodumu göster</button></form><button class="lk" id="pn">Şimdi değil</button></div></div></div>`;
+ const fin=()=>{popSeen=true;try{sessionStorage.setItem('ayla-pop','1')}catch(e){}closeM()};
+ document.getElementById('px').onclick=fin;document.getElementById('pn').onclick=fin;
+ document.getElementById('pm').onclick=e=>{if(e.target.id==='pm')fin()};
+ document.getElementById('pf').onsubmit=e=>{e.preventDefault();const m=document.getElementById('pe').value;
+  if(!/^\S+@\S+\.\S+$/.test(m)){document.getElementById('perr').textContent='Geçerli bir e-posta adresi girin.';return}
+  if(!document.getElementById('pk').checked){document.getElementById('perr').textContent='Devam etmek için onay kutusunu işaretleyin.';return}
+  document.getElementById('pr').innerHTML=`<h2 id="pt">İndirim kodunuz hazır</h2><p>İlk siparişinizde sepette bu kodu kullanın. Demo olduğu için e-posta adresi kaydedilmedi.</p><div class="cbox">HOSGELDIN10<button class="btn" data-copy="HOSGELDIN10" style="min-height:40px;padding:0 14px">Kopyala</button></div><button class="btn gh" id="pa" style="width:100%">Koda uygula ve alışverişe başla</button>`;
+  document.getElementById('pa').onclick=()=>{coupon='HOSGELDIN10';fin();toast('%10 hoş geldin indirimi sepete tanımlandı')};
+ };
+ setTimeout(()=>document.getElementById('px')?.focus(),50);
+}
+let lastOrder=null;
+function done(){
+ if(!lastOrder){location.hash='home';return}
+ app.innerHTML=`<div class="wrap ok">${plate('altin',C.go)}<h1>Siparişiniz alındı</h1><p>Sipariş numaranız <b style="color:var(--ink)">${lastOrder.no}</b>. ${lastOrder.items} ürün için ${tl(lastOrder.tot)} tahsil edildi (demo). Kargoya verildiğinde e-posta ve SMS ile bilgilendirileceksiniz.</p><a class="btn" href="#home" style="margin-top:10px">Alışverişe devam et</a></div>`;
+}
+
+function route(){
+ const h=location.hash.slice(1)||'home';
+ document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',h==='k-'+a.dataset.c||h===a.dataset.c));
+ if(h.startsWith('k-'))list(h.slice(2));
+ else if(h==='tum'||h==='indirim')list(h,h==='tum'?lastQ:'');
+ else if(h.startsWith('u-'))product(h.slice(2));
+ else if(h==='sepet')cartView();
+ else if(h==='odeme')checkout();
+ else if(h==='siparis')done();
+ else home();
+ if(h!=='tum')lastQ='';
+ window.scrollTo(0,0);
+}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-add]');if(b)addCart(b.dataset.add,0,1);const c=e.target.closest('[data-copy]');if(c){e.preventDefault();copy(c.dataset.copy)}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&mdl.innerHTML&&!document.getElementById('otp'))document.getElementById('px')?.click()});
+document.getElementById('kup').onclick=()=>copy('AYLA250');
+document.getElementById('lgn').onclick=()=>toast('Üyelik girişi canlı sitede aktif olacak');
+document.getElementById('rp').onclick=popup;
+document.getElementById('sf').onsubmit=e=>{e.preventDefault();lastQ=document.getElementById('q').value.trim();location.hash==='#tum'?route():location.hash='tum'};
+addEventListener('hashchange',route);
+badge();route();
+if(!popSeen)setTimeout(()=>{if(!mdl.innerHTML)popup()},1200);
+}
+</script>
+</body>
+</html>
